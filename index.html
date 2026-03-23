@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIMRA Constructions | Engineers & Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --gold:   #b8893a;
+  --gold-lt:#d4a84b;
+  --dark:   #1c1c1c;
+  --mid:    #4a4a4a;
+  --light:  #f8f6f2;
+  --white:  #ffffff;
+  --border: #e8e2d8;
+  --navy:   #1e2d40;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter',sans-serif; background:var(--white); color:var(--dark); overflow-x:hidden; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:#f0ece4; }
+::-webkit-scrollbar-thumb { background:var(--gold); border-radius:10px; }
+
+/* ── LOADER ── */
+#loader {
+  position:fixed; inset:0;
+  background:var(--navy);
+  z-index:9999;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:18px;
+  transition:opacity 0.7s, transform 0.8s;
+}
+.loader-skyline { display:flex; align-items:flex-end; gap:4px; height:70px; margin-bottom:8px; }
+.lb {
+  background:linear-gradient(to top, var(--gold), rgba(184,137,58,0.4));
+  border-radius:2px 2px 0 0;
+  transform:scaleY(0); transform-origin:bottom;
+  animation:riseUp 0.55s ease forwards;
+}
+.lb:nth-child(1){width:11px;height:32px;animation-delay:0.00s}
+.lb:nth-child(2){width:15px;height:52px;animation-delay:0.08s}
+.lb:nth-child(3){width:12px;height:42px;animation-delay:0.14s}
+.lb:nth-child(4){width:20px;height:65px;animation-delay:0.20s}
+.lb:nth-child(5){width:13px;height:48px;animation-delay:0.26s}
+.lb:nth-child(6){width:18px;height:58px;animation-delay:0.32s}
+.lb:nth-child(7){width:11px;height:36px;animation-delay:0.38s}
+.lb:nth-child(8){width:16px;height:54px;animation-delay:0.44s}
+.lb:nth-child(9){width:10px;height:28px;animation-delay:0.50s}
+@keyframes riseUp { to { transform:scaleY(1); } }
+
+.loader-name { font-family:'Playfair Display'; font-size:2.8rem; color:#fff; letter-spacing:6px; font-weight:700; }
+.loader-name span { color:var(--gold); }
+.loader-sub { font-size:0.68rem; letter-spacing:5px; color:rgba(255,255,255,0.35); text-transform:uppercase; }
+.loader-bar { width:180px; height:1px; background:rgba(255,255,255,0.08); position:relative; overflow:hidden; }
+.loader-bar::after { content:''; position:absolute; inset:0; background:var(--gold); animation:fillBar 2.2s ease forwards; transform:scaleX(0); transform-origin:left; }
+@keyframes fillBar { to { transform:scaleX(1); } }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; width:100%;
+  padding:20px 7%;
+  display:flex; justify-content:space-between; align-items:center;
+  z-index:100; transition:0.4s;
+}
+nav.solid {
+  background:rgba(255,255,255,0.97);
+  padding:14px 7%;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 20px rgba(0,0,0,0.06);
+  backdrop-filter:blur(10px);
+}
+.logo-wrap { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-icon { width:38px; height:38px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display'; font-size:1rem; color:var(--gold); font-weight:700; }
+.logo-text { display:flex; flex-direction:column; line-height:1.15; }
+.logo-text .t1 { font-family:'Playfair Display'; font-size:1.2rem; color:#fff; font-weight:700; letter-spacing:2px; }
+.logo-text .t2 { font-size:0.6rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+nav.solid .logo-text .t1 { color:var(--navy); }
+
+.nav-links { display:flex; list-style:none; gap:32px; align-items:center; }
+.nav-links a { text-decoration:none; font-size:0.85rem; font-weight:500; color:rgba(255,255,255,0.9); letter-spacing:0.5px; transition:0.25s; }
+nav.solid .nav-links a { color:var(--mid); }
+.nav-links a:hover { color:var(--gold) !important; }
+.nav-cta { background:var(--gold) !important; color:#fff !important; padding:9px 22px; font-weight:600 !important; }
+.nav-cta:hover { background:var(--navy) !important; color:#fff !important; }
+
+/* ── HERO ── */
+.hero {
+  height:100vh; min-height:600px;
+  position:relative; overflow:hidden;
+  display:flex; align-items:center;
+  padding:0 7%;
+}
+/* Parallax BG via JS */
+.hero-bg {
+  position:absolute; inset:-60px;
+  background:url('https://images.unsplash.com/photo-1598228723793-52759bba239c?w=1920&q=90') center/cover no-repeat;
+  will-change:transform;
+  filter:brightness(0.55);
+}
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(110deg, rgba(28,28,28,0.82) 40%, rgba(28,28,28,0.25));
+}
+.hero-content { position:relative; z-index:2; max-width:640px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(184,137,58,0.15);
+  border:1px solid rgba(184,137,58,0.5);
+  color:var(--gold-lt); font-size:0.72rem;
+  letter-spacing:3px; padding:6px 16px;
+  text-transform:uppercase; margin-bottom:22px;
+  opacity:0; animation:fadeUp 0.7s 2.8s forwards;
+}
+.hero-h1 { font-family:'Playfair Display'; font-size:clamp(2.6rem,7vw,5.5rem); color:#fff; line-height:1.1; font-weight:700; margin-bottom:22px; opacity:0; animation:fadeUp 0.8s 3s forwards; }
+.hero-h1 em { font-style:italic; color:var(--gold-lt); }
+.hero-p { font-size:1.05rem; color:rgba(255,255,255,0.72); line-height:1.8; max-width:500px; margin-bottom:36px; border-left:2px solid var(--gold); padding-left:18px; opacity:0; animation:fadeUp 0.8s 3.2s forwards; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:fadeUp 0.8s 3.4s forwards; }
+
+.btn { padding:13px 30px; font-size:0.85rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; text-decoration:none; transition:0.3s; display:inline-block; }
+.btn-gold { background:var(--gold); color:#fff; }
+.btn-gold:hover { background:var(--navy); transform:translateY(-2px); }
+.btn-outline { border:1px solid rgba(255,255,255,0.5); color:#fff; }
+.btn-outline:hover { border-color:var(--gold); color:var(--gold-lt); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* Bottom strip */
+.hero-strip {
+  position:absolute; bottom:0; left:0; right:0;
+  display:grid; grid-template-columns:repeat(3,1fr);
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(8px);
+}
+.strip-item { padding:20px 28px; display:flex; align-items:center; gap:14px; border-right:1px solid var(--border); }
+.strip-item:last-child { border-right:none; }
+.strip-icon { width:40px; height:40px; background:var(--light); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.strip-icon i { color:var(--gold); font-size:0.95rem; }
+.strip-item strong { display:block; font-size:0.88rem; color:var(--dark); font-weight:600; }
+.strip-item span { font-size:0.73rem; color:#aaa; }
+
+/* ── ABOUT ── */
+.about { padding:100px 7%; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; background:var(--white); }
+
+/* Layered image stack */
+.img-stack { position:relative; }
+.img-main {
+  width:100%; height:440px; object-fit:cover; display:block;
+  box-shadow:0 20px 60px rgba(0,0,0,0.12);
+}
+.img-float {
+  position:absolute;
+  bottom:-30px; right:-24px;
+  width:200px; height:150px;
+  object-fit:cover;
+  border:5px solid #fff;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  display:block;
+}
+.badge-box {
+  position:absolute; top:30px; left:-20px;
+  background:var(--navy); color:#fff;
+  padding:20px 24px; text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,0.18);
+}
+.badge-box .num { font-family:'Playfair Display'; font-size:2.4rem; color:var(--gold-lt); line-height:1; font-weight:700; }
+.badge-box p { font-size:0.65rem; letter-spacing:2px; color:rgba(255,255,255,0.55); text-transform:uppercase; margin-top:4px; }
+
+.section-tag { font-size:0.68rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:12px; }
+.section-h2 { font-family:'Playfair Display'; font-size:2.5rem; color:var(--navy); line-height:1.2; font-weight:700; margin-bottom:18px; }
+.divider-line { width:48px; height:2px; background:var(--gold); margin-bottom:24px; }
+.about-text p { color:var(--mid); line-height:1.85; font-size:0.95rem; margin-bottom:16px; }
+.values { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+.val-item { display:flex; align-items:center; gap:9px; font-size:0.85rem; font-weight:500; color:var(--dark); }
+.val-item i { color:var(--gold); font-size:0.72rem; }
+
+/* ── STATS ── */
+.stats-band { padding:65px 7%; background:var(--navy); display:grid; grid-template-columns:repeat(4,1fr); position:relative; overflow:hidden; }
+/* Blurred BG image behind stats */
+.stats-band::before {
+  content:'';
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=1400&q=80') center/cover;
+  opacity:0.07; filter:blur(3px);
+}
+.stat-box { text-align:center; padding:36px 16px; border-right:1px solid rgba(255,255,255,0.07); position:relative; z-index:1; }
+.stat-box:last-child { border-right:none; }
+.stat-num { font-family:'Playfair Display'; font-size:3.2rem; color:var(--gold-lt); font-weight:700; line-height:1; }
+.stat-lbl { font-size:0.72rem; letter-spacing:2px; color:rgba(255,255,255,0.38); text-transform:uppercase; margin-top:8px; }
+
+/* ── SERVICES ── */
+.services { padding:100px 7%; background:var(--light); }
+.section-head { margin-bottom:52px; }
+.section-head.center { text-align:center; }
+.section-head.center .divider-line { margin:0 auto 0; }
+
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+.svc-card { background:var(--white); border:1px solid var(--border); overflow:hidden; transition:0.35s; position:relative; }
+.svc-card:hover { transform:translateY(-6px); box-shadow:0 18px 45px rgba(0,0,0,0.1); border-color:var(--gold); }
+.svc-card::after { content:''; position:absolute; bottom:0; left:0; width:0; height:3px; background:var(--gold); transition:0.4s; }
+.svc-card:hover::after { width:100%; }
+
+/* Image container with zoom + color overlay on hover */
+.svc-img-wrap { position:relative; height:210px; overflow:hidden; }
+.svc-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease, filter 0.5s; }
+.svc-card:hover .svc-img { transform:scale(1.07); filter:brightness(0.85); }
+.svc-img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(30,45,64,0.5), transparent);
+  opacity:0; transition:0.4s;
+}
+.svc-card:hover .svc-img-overlay { opacity:1; }
+.svc-img-label {
+  position:absolute; bottom:12px; left:14px;
+  font-size:0.68rem; letter-spacing:2px; text-transform:uppercase;
+  color:rgba(255,255,255,0.9); font-weight:600;
+  opacity:0; transform:translateY(8px); transition:0.4s 0.1s;
+}
+.svc-card:hover .svc-img-label { opacity:1; transform:translateY(0); }
+
+.svc-body { padding:26px 24px; }
+.svc-icon-wrap { width:44px; height:44px; background:var(--light); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; margin-bottom:14px; transition:0.3s; }
+.svc-card:hover .svc-icon-wrap { background:var(--navy); border-color:var(--navy); }
+.svc-icon-wrap i { color:var(--gold); font-size:0.95rem; transition:0.3s; }
+.svc-card:hover .svc-icon-wrap i { color:#fff; }
+.svc-body h3 { font-family:'Playfair Display'; font-size:1.2rem; color:var(--navy); margin-bottom:9px; }
+.svc-body p { color:#999; font-size:0.875rem; line-height:1.7; }
+
+/* ── GALLERY STRIP ── */
+.gallery-strip { display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr; height:340px; }
+.g-item { position:relative; overflow:hidden; cursor:pointer; }
+.g-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s, filter 0.5s; filter:brightness(0.85) saturate(0.9); }
+.g-item:hover img { transform:scale(1.08); filter:brightness(1) saturate(1.1); }
+.g-caption {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:40px 18px 14px;
+  background:linear-gradient(to top, rgba(28,28,28,0.72), transparent);
+  color:#fff; font-size:0.78rem; letter-spacing:1.5px;
+  text-transform:uppercase; font-weight:600;
+  transform:translateY(4px); opacity:0; transition:0.4s;
+}
+.g-item:hover .g-caption { opacity:1; transform:translateY(0); }
+
+/* ── WHY US ── */
+.why { padding:100px 7%; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.why-list { display:flex; flex-direction:column; gap:18px; }
+.why-item { display:flex; gap:18px; align-items:flex-start; padding:20px; border:1px solid var(--border); transition:0.3s; }
+.why-item:hover { border-color:var(--gold); background:var(--light); }
+.why-num { font-family:'Playfair Display'; font-size:1.8rem; color:var(--border); font-weight:700; line-height:1; flex-shrink:0; width:42px; transition:0.3s; }
+.why-item:hover .why-num { color:var(--gold-lt); }
+.why-item h4 { font-size:0.95rem; font-weight:600; color:var(--navy); margin-bottom:5px; }
+.why-item p { font-size:0.85rem; color:#999; line-height:1.65; }
+
+/* Image with blur overlay */
+.why-img-wrap { position:relative; }
+.why-img { width:100%; height:520px; object-fit:cover; display:block; }
+.why-img-badge {
+  position:absolute; bottom:28px; left:-20px;
+  background:var(--gold);
+  padding:18px 24px;
+  box-shadow:0 8px 28px rgba(184,137,58,0.35);
+}
+.why-img-badge p { font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.8); }
+.why-img-badge strong { display:block; font-family:'Playfair Display'; font-size:1.5rem; color:#fff; margin-top:2px; }
+
+/* ── TESTIMONIALS / BANNER ── */
+.banner {
+  padding:80px 7%;
+  position:relative; overflow:hidden;
+  text-align:center;
+}
+.banner-bg {
+  position:absolute; inset:-40px;
+  background:url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&q=85') center/cover;
+  filter:blur(3px) brightness(0.25);
+}
+.banner-content { position:relative; z-index:1; max-width:720px; margin:0 auto; }
+.banner-content p { font-family:'Playfair Display'; font-style:italic; font-size:1.6rem; color:#fff; line-height:1.6; margin-bottom:22px; }
+.banner-content span { font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold-lt); }
+
+/* ── CONTACT ── */
+.contact-sec { padding:100px 7%; background:var(--light); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:50px; margin-top:52px; }
+.contact-info { display:flex; flex-direction:column; gap:18px; }
+.c-card { background:var(--white); border:1px solid var(--border); padding:24px; display:flex; gap:16px; align-items:flex-start; text-decoration:none; color:inherit; transition:0.3s; }
+.c-card:hover { border-color:var(--gold); box-shadow:0 8px 24px rgba(0,0,0,0.07); }
+.c-icon { width:42px; height:42px; background:var(--navy); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.c-icon i { color:var(--gold-lt); font-size:0.95rem; }
+.c-card strong { display:block; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:#bbb; margin-bottom:5px; }
+.c-card span { font-size:0.95rem; color:var(--dark); font-weight:500; }
+.contact-map { width:100%; height:360px; border:1px solid var(--border); display:block; }
+
+/* ── FOOTER ── */
+footer { background:var(--navy); padding:50px 7% 26px; }
+.footer-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:28px; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:22px; flex-wrap:wrap; gap:20px; }
+.footer-logo .t1 { color:#fff !important; }
+.footer-logo .t2 { color:var(--gold) !important; }
+.footer-links { display:flex; gap:28px; }
+.footer-links a { text-decoration:none; color:rgba(255,255,255,0.35); font-size:0.82rem; transition:0.25s; }
+.footer-links a:hover { color:var(--gold); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.footer-bottom p { color:rgba(255,255,255,0.22); font-size:0.78rem; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(34px); transition:0.75s cubic-bezier(.22,1,.36,1); }
+.reveal.left { transform:translateX(-34px); }
+.reveal.right { transform:translateX(34px); }
+.reveal.up { opacity:1; transform:translate(0,0); }
+
+@media(max-width:1024px) { .svc-grid { grid-template-columns:repeat(2,1fr); } .gallery-strip { grid-template-columns:1fr 1fr; height:auto; } .gallery-strip .g-item { height:200px; } }
+@media(max-width:768px) { .about,.why { grid-template-columns:1fr; gap:40px; } .img-float { display:none; } .badge-box { left:0; } .svc-grid { grid-template-columns:1fr; } .stats-band { grid-template-columns:repeat(2,1fr); } .contact-grid { grid-template-columns:1fr; } .hero-strip { display:none; } .nav-links { display:none; } .gallery-strip { grid-template-columns:1fr 1fr; } .why-img-badge { left:0; } }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-skyline">
+    <div class="lb"></div><div class="lb"></div><div class="lb"></div>
+    <div class="lb"></div><div class="lb"></div><div class="lb"></div>
+    <div class="lb"></div><div class="lb"></div><div class="lb"></div>
+  </div>
+  <div class="loader-name">LIMRA <span>Constructions</span></div>
+  <div class="loader-sub">Engineers & Builders</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo-wrap">
+    <div class="logo-icon">LC</div>
+    <div class="logo-text">
+      <span class="t1">LIMRA</span>
+      <span class="t2">Engineers & Builders</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+918143247279" class="nav-cta">📞 08143247279</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-award"></i> 15+ Years of Building Excellence</div>
+    <h1 class="hero-h1">Your Vision.<br><em>Our Precision.</em></h1>
+    <p class="hero-p">Delivering quality construction, engineering, and luxury interiors across India — with dedication to every detail.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn btn-gold">Our Services</a>
+      <a href="4/162, Big Mosque St, Brahmin street, East Gudur Rural, Andhra Pradesh 524101" target="_blank" class="btn btn-outline"><i class="fa-solid fa-location-dot"></i> Find Us</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="strip-item"><div class="strip-icon"><i class="fa-solid fa-helmet-safety"></i></div><div><strong>Quality Construction</strong><span>Built to last generations</span></div></div>
+    <div class="strip-item"><div class="strip-icon"><i class="fa-solid fa-ruler-combined"></i></div><div><strong>Expert Engineering</strong><span>Precision in every project</span></div></div>
+    <div class="strip-item"><div class="strip-icon"><i class="fa-solid fa-handshake"></i></div><div><strong>Client Focused</strong><span>Your satisfaction first</span></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="img-stack reveal left">
+    <!-- Main: Indian workers at construction site -->
+    <img class="img-main"
+      src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=90"
+      alt="LIMRA Constructions work">
+    <!-- Float: Indian building exterior -->
+    <img class="img-float"
+      src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=400&q=85"
+      alt="Indian apartment building">
+    <div class="badge-box"><div class="num">15+</div><p>Years of Experience</p></div>
+  </div>
+  <div class="about-text reveal right">
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-h2">Building With Integrity &amp; Excellence</h2>
+    <div class="divider-line"></div>
+    <p>LIMRA Constructions is a trusted name in engineering and building across India. We specialise in residential, commercial, and interior projects — delivering every structure with meticulous care and proven craftsmanship.</p>
+    <p>Our mission is to provide exceptional services that blend quality with value — empowering families and businesses with spaces they are proud to call their own.</p>
+    <div class="values">
+      <div class="val-item"><i class="fa-solid fa-check"></i> Integrity & Transparency</div>
+      <div class="val-item"><i class="fa-solid fa-check"></i> Superior Build Quality</div>
+      <div class="val-item"><i class="fa-solid fa-check"></i> On-Time Delivery</div>
+      <div class="val-item"><i class="fa-solid fa-check"></i> Client-First Approach</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS — blurred Indian apartment bg -->
+<div class="stats-band">
+  <div class="stat-box reveal"><div class="stat-num" data-to="15">0</div><div class="stat-lbl">Years Experience</div></div>
+  <div class="stat-box reveal"><div class="stat-num" data-to="250">0</div><div class="stat-lbl">Projects Completed</div></div>
+  <div class="stat-box reveal"><div class="stat-num" data-to="50">0</div><div class="stat-lbl">Expert Engineers</div></div>
+  <div class="stat-box reveal"><div class="stat-num" data-to="100">0</div><div class="stat-lbl">% Satisfaction</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="section-head center reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-h2">Our Services</h2>
+    <div class="divider-line"></div>
+  </div>
+  <div class="svc-grid">
+
+    <!-- Indian row house / residential -->
+    <div class="svc-card reveal" style="transition-delay:.05s">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=90" alt="Residential Construction India">
+        <div class="svc-img-overlay"></div>
+        <div class="svc-img-label">Residential</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap"><i class="fa-solid fa-house"></i></div>
+        <h3>Residential Construction</h3>
+        <p>Custom homes and villas built to the highest standards — from foundation to finishing with complete project management.</p>
+      </div>
+    </div>
+
+    <!-- Indian interior -->
+    <div class="svc-card reveal" style="transition-delay:.12s">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=90" alt="Interior Design India">
+        <div class="svc-img-overlay"></div>
+        <div class="svc-img-label">Interiors</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap"><i class="fa-solid fa-couch"></i></div>
+        <h3>Interior Designing</h3>
+        <p>Premium finishing, custom woodwork and lighting — transforming spaces into beautiful, functional experiences.</p>
+      </div>
+    </div>
+
+    <!-- Indian commercial building -->
+    <div class="svc-card reveal" style="transition-delay:.20s">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=90" alt="Commercial Building">
+        <div class="svc-img-overlay"></div>
+        <div class="svc-img-label">Commercial</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap"><i class="fa-solid fa-city"></i></div>
+        <h3>Commercial Buildings</h3>
+        <p>Modern office complexes and retail hubs designed for functionality, aesthetics, and long-term durability.</p>
+      </div>
+    </div>
+
+    <!-- Construction site -->
+    <div class="svc-card reveal" style="transition-delay:.28s">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1624438514132-3e29df7e6481?w=700&q=90" alt="Structural Engineering India">
+        <div class="svc-img-overlay"></div>
+        <div class="svc-img-label">Structural</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap"><i class="fa-solid fa-helmet-safety"></i></div>
+        <h3>Structural Engineering</h3>
+        <p>Advanced foundation and structural work using high-grade materials and certified engineering practices.</p>
+      </div>
+    </div>
+
+    <!-- Renovation -->
+    <div class="svc-card reveal" style="transition-delay:.36s">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=90" alt="Renovation">
+        <div class="svc-img-overlay"></div>
+        <div class="svc-img-label">Renovation</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <h3>Renovation & Repair</h3>
+        <p>Expert renovation services breathing new life into existing structures with minimal disruption.</p>
+      </div>
+    </div>
+
+    <!-- Approvals -->
+    <div class="svc-card reveal" style="transition-delay:.44s">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=90" alt="Building Approvals">
+        <div class="svc-img-overlay"></div>
+        <div class="svc-img-label">Approvals</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap"><i class="fa-solid fa-file-signature"></i></div>
+        <h3>Building Approvals</h3>
+        <p>Navigating site and building approvals efficiently — ensuring full compliance so your project proceeds smoothly.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY STRIP — Indian buildings -->
+<div id="gallery" class="gallery-strip">
+  <div class="g-item">
+    <!-- Indian luxury apartment block -->
+    <img src="https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=900&q=90" alt="Indian Apartment">
+    <div class="g-caption">Luxury Residences</div>
+  </div>
+  <div class="g-item">
+    <!-- Construction site India -->
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=85" alt="Construction Site">
+    <div class="g-caption">Construction</div>
+  </div>
+  <div class="g-item">
+    <!-- Indian interior living room -->
+    <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=600&q=85" alt="Interior">
+    <div class="g-caption">Interiors</div>
+  </div>
+  <div class="g-item">
+    <!-- Indian commercial / cityscape -->
+    <img src="https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800&q=90" alt="Cityscape India">
+    <div class="g-caption">Commercial</div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-text reveal left">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-h2">Built on Trust, Delivered with Excellence</h2>
+    <div class="divider-line"></div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div><h4>Experienced Team</h4><p>15+ years of hands-on experience with skilled engineers, architects, and designers across India.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div><h4>Quality Materials</h4><p>We source only certified, high-grade materials ensuring your structure stands for decades.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div><h4>Transparent Pricing</h4><p>No hidden costs — clear estimates and honest communication throughout the project lifecycle.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div><h4>On-Time Completion</h4><p>We respect your time. Projects are delivered on schedule without compromising quality.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="why-img-wrap reveal right">
+    <!-- Indian construction site aerial -->
+    <img class="why-img" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=90" alt="Indian construction site">
+    <div class="why-img-badge"><p>Trusted Since</p><strong>15+ Years</strong></div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER — blurred Indian cityscape bg -->
+<div class="banner">
+  <div class="banner-bg"></div>
+  <div class="banner-content reveal">
+    <p>"We don't just build structures — we build homes where families grow, businesses thrive, and dreams come alive."</p>
+    <span>— LIMRA Constructions, Engineers & Builders</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-sec">
+  <div class="section-head reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-h2">Contact Us</h2>
+    <div class="divider-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal left">
+      <a href="tel:+918143247279" class="c-card">
+        <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+        <div><strong>Call Us</strong><span>08143247279</span></div>
+      </a>
+      <a href="https://maps.app.goo.gl/r9YptF7XzTZj7Z5G7" target="_blank" class="c-card">
+        <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div><strong>Visit Us</strong><span>LIMRA Constructions — View on Google Maps</span></div>
+      </a>
+      <div class="c-card" style="cursor:default">
+        <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+        <div><strong>Working Hours</strong><span>Mon – Sat: 9:00 AM – 6:00 PM</span></div>
+      </div>
+    </div>
+    <div class="reveal right">
+      <iframe class="contact-map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5!2d78.48670!3d17.38500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91b8a3b0f44d%3A0x7e5b7c6b6a7d8e9f!2sHyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1234567890"
+        style="border:0" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a href="#home" class="logo-wrap footer-logo">
+      <div class="logo-icon">LC</div>
+      <div class="logo-text"><span class="t1">LIMRA Constructions</span><span class="t2">Engineers & Builders</span></div>
+    </a>
+    <div class="footer-links">
+      <a href="#home">Home</a><a href="#about">About</a>
+      <a href="#services">Services</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 LIMRA Constructions. All Rights Reserved.</p>
+    <p>08143247279</p>
+  </div>
+</footer>
+
+<script>
+// LOADER
+setTimeout(() => {
+  const l = document.getElementById('loader');
+  l.style.opacity = '0'; l.style.transform = 'translateY(-100%)';
+  setTimeout(() => l.remove(), 750);
+}, 2700);
+
+// NAV
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('solid', window.scrollY > 60);
+});
+
+// PARALLAX HERO
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  if (heroBg) heroBg.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+});
+
+// REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// COUNTERS
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.to;
+    const suffix = target === 100 ? '%' : '+';
+    let n = 0; const step = Math.ceil(target / 55);
+    const t = setInterval(() => {
+      n = Math.min(n + step, target);
+      el.textContent = n + suffix;
+      if (n >= target) clearInterval(t);
+    }, 28);
+    cObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-to]').forEach(el => cObs.observe(el));
+</script>
+</body>
+</html>
